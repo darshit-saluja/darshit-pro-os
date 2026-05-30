@@ -1,16 +1,20 @@
 import { NavLink } from 'react-router-dom'
 import { useRemindersStore } from '../../stores/reminders'
+import {
+  HomeIcon, WorkoutsIcon, DietIcon, HabitsIcon, TasksIcon,
+  WaterIcon, RemindersIcon, SubscriptionsIcon, BooksIcon,
+} from '../shared/Icons'
 
 const NAV = [
-  { to: '/', label: 'Home', icon: '🏠', end: true },
-  { to: '/workouts', label: 'Workouts', icon: '💪' },
-  { to: '/diet', label: 'Diet', icon: '🥗' },
-  { to: '/habits', label: 'Habits', icon: '🔥' },
-  { to: '/tasks', label: 'Tasks', icon: '✅' },
-  { to: '/water', label: 'Water', icon: '💧' },
-  { to: '/reminders', label: 'Reminders', icon: '🔔' },
-  { to: '/subscriptions', label: 'Subscriptions', icon: '💳' },
-  { to: '/books', label: 'Books', icon: '📚' },
+  { to: '/', label: 'Home', Icon: HomeIcon, end: true },
+  { to: '/workouts', label: 'Workouts', Icon: WorkoutsIcon },
+  { to: '/diet', label: 'Diet', Icon: DietIcon },
+  { to: '/habits', label: 'Habits', Icon: HabitsIcon },
+  { to: '/tasks', label: 'Tasks', Icon: TasksIcon },
+  { to: '/water', label: 'Water', Icon: WaterIcon },
+  { to: '/reminders', label: 'Reminders', Icon: RemindersIcon },
+  { to: '/subscriptions', label: 'Subscriptions', Icon: SubscriptionsIcon },
+  { to: '/books', label: 'Books', Icon: BooksIcon },
 ]
 
 export default function Sidebar() {
@@ -34,7 +38,7 @@ export default function Sidebar() {
             }`
           }
         >
-          <span className="text-base">{item.icon}</span>
+          <item.Icon className="w-4 h-4 flex-shrink-0" />
           <span>{item.label}</span>
           {item.to === '/reminders' && missedCount > 0 && (
             <span className="ml-auto bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">

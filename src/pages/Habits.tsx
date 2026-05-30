@@ -6,6 +6,7 @@ import Card from '../components/shared/Card'
 import Button from '../components/shared/Button'
 import Modal from '../components/shared/Modal'
 import Toggle from '../components/shared/Toggle'
+import { FlameIcon } from '../components/shared/Icons'
 
 const TYPE_LABELS: Record<HabitType, string> = {
   yesno: 'Yes/No',
@@ -101,7 +102,7 @@ function HabitCard({ habit, onLog, onDelete }: {
           <span className="ml-2 text-xs text-text-secondary">{TYPE_LABELS[habit.type]}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-accent">{streak}🔥</span>
+          <span className="flex items-center gap-0.5 text-xs font-semibold text-accent"><FlameIcon className="w-3.5 h-3.5" />{streak}</span>
           <button onClick={() => onDelete(habit.id)} className="text-xs text-text-secondary hover:text-red-400">✕</button>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useDietStore } from '../stores/diet'
 import { calculateStreak, today } from '../lib/utils'
 import Card from '../components/shared/Card'
 import ProgressRing from '../components/shared/ProgressRing'
+import { FlameIcon } from '../components/shared/Icons'
 import { useNavigate } from 'react-router-dom'
 
 function greeting() {
@@ -55,7 +56,7 @@ export default function Dashboard() {
     <div className="flex flex-col gap-4">
       <div>
         <p className="text-text-secondary text-sm">{dateStr}</p>
-        <h1 className="text-2xl font-bold text-text-primary">{greeting()} 👋</h1>
+        <h1 className="text-2xl font-bold text-text-primary">{greeting()}, Darshit</h1>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -106,8 +107,9 @@ export default function Dashboard() {
 
       {longestStreak.streak > 0 && (
         <Card>
-          <p className="text-sm text-text-primary">
-            {longestStreak.emoji} <strong>{longestStreak.name}</strong> — {longestStreak.streak} day streak 🔥
+          <p className="text-sm text-text-primary flex items-center gap-1.5">
+            <FlameIcon className="w-4 h-4 text-accent flex-shrink-0" />
+            <strong>{longestStreak.name}</strong> — {longestStreak.streak} day streak
           </p>
           <p className="text-xs text-text-secondary mt-1">Keep it going!</p>
         </Card>
