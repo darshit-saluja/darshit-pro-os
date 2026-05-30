@@ -1,0 +1,6 @@
+{
+  "name": "darshit-pro-os",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite"
+}
