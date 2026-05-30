@@ -48,7 +48,7 @@ export default function AppLayout() {
     reminders
       .filter(r => r.status === 'active' && r.datetime < now)
       .forEach(r => markMissed(r.id))
-  }, [reminders.length])
+  }, [reminders])
 
   useMidnightReset(() => {
     taskReset()
