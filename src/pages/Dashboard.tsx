@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { useHabitsStore } from '../stores/habits'
 import { useTasksStore } from '../stores/tasks'
 import { useWaterStore } from '../stores/water'
@@ -18,14 +19,26 @@ export default function Dashboard() {
   const navigate = useNavigate()
   const habits = useHabitsStore(s => s.habits)
   const tasks = useTasksStore(s => s.tasks)
-  const waterTotal = useWaterStore(s => s.todayTotal())
+  const waterEntries = useWaterStore(s => s.entries)
   const waterGoal = useWaterStore(s => s.goal)
-  const dietTotals = useDietStore(s => s.todayTotals())
+  const dietMeals = useDietStore(s => s.meals)
   const dietGoals = useDietStore(s => s.goals)
 
-  const todayKey = today()
+  const todayStr = today()
+  const waterTotal = useMemo(
+    () => waterEntries.filter(e => e.timestamp.startsWith(todayStr)).reduce((sum, e) => sum + e.amount, 0),
+    [waterEntries, todayStr]
+  )
+  const dietTotals = useMemo(
+    () => dietMeals.filter(m => m.date === todayStr).reduce(
+      (acc, m) => ({ calories: acc.calories + m.calories, protein: acc.protein + m.protein, carbs: acc.carbs + m.carbs, fat: acc.fat + m.fat }),
+      { calories: 0, protein: 0, carbs: 0, fat: 0 }
+    ),
+    [dietMeals, todayStr]
+  )
+
   const habitsCompleted = habits.filter(h => {
-    const val = h.log[todayKey]
+    const val = h.log[todayStr]
     return h.type === 'countable' || h.type === 'time' ? (val as number) >= (h.target ?? 1) : !!val
   }).length
 
@@ -71,7 +84,7 @@ export default function Dashboard() {
         {habits.length === 0 && <p className="text-xs text-text-secondary">No habits yet.</p>}
         <div className="flex flex-wrap gap-2">
           {habits.map(h => {
-            const val = h.log[todayKey]
+            const val = h.log[todayStr]
             const done = h.type === 'countable' || h.type === 'time' ? (val as number) >= (h.target ?? 1) : !!val
             return (
               <div key={h.id} className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs ${done ? 'bg-accent/15 text-accent' : 'bg-black/[0.06] text-text-secondary'}`}>
