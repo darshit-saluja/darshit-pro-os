@@ -1,7 +1,8 @@
 import { supabase } from './supabase'
 
 export async function syncSection(key: string, value: unknown): Promise<void> {
-  await supabase.from('app_data').upsert({ key, value, updated_at: new Date().toISOString() })
+  const { error } = await supabase.from('app_data').upsert({ key, value, updated_at: new Date().toISOString() })
+  if (error) throw new Error(`syncSection(${key}) failed: ${error.message}`)
 }
 
 export async function hydrateAll(): Promise<Record<string, unknown>> {

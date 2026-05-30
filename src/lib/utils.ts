@@ -7,7 +7,7 @@ export function today(): string {
 }
 
 export function generateId(): string {
-  return Math.random().toString(36).slice(2, 11)
+  return crypto.randomUUID()
 }
 
 export function debounce<T extends (...args: unknown[]) => void>(fn: T, ms: number): T {
