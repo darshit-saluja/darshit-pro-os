@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #F2F2F7;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-  color: #1C1C1E;
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans;
+  }
 }
 
 .glass {
