@@ -23,13 +23,13 @@ export const useSubscriptionsStore = create<SubscriptionsStore>((set, get) => ({
     sync(get().subscriptions)
   },
   deleteSubscription: (id) => {
-    set(s => ({ subscriptions: s.subscriptions.filter(s => s.id !== id) }))
+    set(s => ({ subscriptions: s.subscriptions.filter(sub => sub.id !== id) }))
     sync(get().subscriptions)
   },
   toggleActive: (id) => {
     set(s => ({
-      subscriptions: s.subscriptions.map(s =>
-        s.id === id ? { ...s, active: !s.active } : s
+      subscriptions: s.subscriptions.map(sub =>
+        sub.id === id ? { ...sub, active: !sub.active } : sub
       ),
     }))
     sync(get().subscriptions)

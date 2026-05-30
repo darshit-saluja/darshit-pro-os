@@ -41,5 +41,10 @@ export const useWaterStore = create<WaterStore>((set, get) => ({
     set({ entries: [], currentDay: today() })
     sync([], get().goal, today())
   },
-  todayTotal: () => get().entries.reduce((sum, e) => sum + e.amount, 0),
+  todayTotal: () => {
+    const t = today()
+    return get().entries
+      .filter(e => e.timestamp.startsWith(t))
+      .reduce((sum, e) => sum + e.amount, 0)
+  },
 }))

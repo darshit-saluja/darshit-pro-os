@@ -32,7 +32,7 @@ export const useWorkoutsStore = create<WorkoutsStore>((set, get) => ({
     sync(get().sessions, get().exerciseHistory)
   },
   deleteSession: (id) => {
-    set(s => ({ sessions: s.sessions.filter(s => s.id !== id) }))
+    set(s => ({ sessions: s.sessions.filter(session => session.id !== id) }))
     sync(get().sessions, get().exerciseHistory)
   },
 }))
