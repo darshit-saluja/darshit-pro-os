@@ -27,7 +27,7 @@ export default function Autocomplete({ value, onChange, suggestions, placeholder
   return (
     <div ref={ref} className="relative">
       <input
-        className={`w-full px-3 py-2 rounded-btn border border-black/[0.08] bg-white/60 text-sm text-text-primary outline-none focus:ring-2 focus:ring-accent/30 ${className}`}
+        className={`input ${className}`}
         value={value}
         onChange={e => { onChange(e.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)}

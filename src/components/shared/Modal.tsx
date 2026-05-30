@@ -13,7 +13,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
     const handler = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [open])
+  }, [open, onClose])
 
   if (!open) return null
 
