@@ -14,7 +14,7 @@ export default function Toggle({ checked, onChange, label }: ToggleProps) {
       >
         <div
           className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
-            checked ? 'translate-x-5.5' : 'translate-x-0.5'
+            checked ? 'translate-x-[22px]' : 'translate-x-0.5'
           }`}
         />
       </div>

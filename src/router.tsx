@@ -6,7 +6,6 @@ import Diet from './pages/Diet'
 import Habits from './pages/Habits'
 import Tasks from './pages/Tasks'
 import Water from './pages/Water'
-import Reminders from './pages/Reminders'
 import Subscriptions from './pages/Subscriptions'
 import Books from './pages/Books'
 
@@ -21,7 +20,6 @@ export const router = createBrowserRouter([
       { path: 'habits', element: <Habits /> },
       { path: 'tasks', element: <Tasks /> },
       { path: 'water', element: <Water /> },
-      { path: 'reminders', element: <Reminders /> },
       { path: 'subscriptions', element: <Subscriptions /> },
       { path: 'books', element: <Books /> },
     ],

@@ -1,8 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { useRemindersStore } from '../../stores/reminders'
 import {
   HomeIcon, WorkoutsIcon, DietIcon, HabitsIcon, TasksIcon,
-  WaterIcon, RemindersIcon, SubscriptionsIcon, BooksIcon,
+  WaterIcon, SubscriptionsIcon, BooksIcon,
 } from '../shared/Icons'
 
 const NAV = [
@@ -12,14 +11,11 @@ const NAV = [
   { to: '/habits', label: 'Habits', Icon: HabitsIcon },
   { to: '/tasks', label: 'Tasks', Icon: TasksIcon },
   { to: '/water', label: 'Water', Icon: WaterIcon },
-  { to: '/reminders', label: 'Reminders', Icon: RemindersIcon },
   { to: '/subscriptions', label: 'Subscriptions', Icon: SubscriptionsIcon },
   { to: '/books', label: 'Books', Icon: BooksIcon },
 ]
 
 export default function Sidebar() {
-  const missedCount = useRemindersStore(s => s.missedCount())
-
   return (
     <aside className="hidden md:flex flex-col w-56 min-h-screen bg-white/80 backdrop-blur-xl border-r border-black/[0.06] px-3 py-6 gap-1">
       <div className="px-3 mb-6">
@@ -40,11 +36,6 @@ export default function Sidebar() {
         >
           <item.Icon className="w-4 h-4 flex-shrink-0" />
           <span>{item.label}</span>
-          {item.to === '/reminders' && missedCount > 0 && (
-            <span className="ml-auto bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-              {missedCount}
-            </span>
-          )}
         </NavLink>
       ))}
     </aside>

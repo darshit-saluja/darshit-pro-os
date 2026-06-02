@@ -9,11 +9,10 @@ import { useTasksStore } from '../../stores/tasks'
 import { useWorkoutsStore } from '../../stores/workouts'
 import { useDietStore } from '../../stores/diet'
 import { useWaterStore } from '../../stores/water'
-import { useRemindersStore } from '../../stores/reminders'
 import { useSubscriptionsStore } from '../../stores/subscriptions'
 import { useBooksStore } from '../../stores/books'
 import { useMidnightReset } from '../../hooks/useMidnightReset'
-import { useReminderPolling } from '../../hooks/useReminderPolling'
+import { today } from '../../lib/utils'
 
 export default function AppLayout() {
   const setHabits = useHabitsStore(s => s.setFromDb)
@@ -21,40 +20,33 @@ export default function AppLayout() {
   const setWorkouts = useWorkoutsStore(s => s.setFromDb)
   const setDiet = useDietStore(s => s.setFromDb)
   const setWater = useWaterStore(s => s.setFromDb)
-  const setReminders = useRemindersStore(s => s.setFromDb)
   const setSubscriptions = useSubscriptionsStore(s => s.setFromDb)
   const setBooks = useBooksStore(s => s.setFromDb)
-  const markMissed = useRemindersStore(s => s.markMissed)
-  const reminders = useRemindersStore(s => s.reminders)
   const taskReset = useTasksStore(s => s.midnightReset)
   const waterReset = useWaterStore(s => s.midnightReset)
 
   useEffect(() => {
     hydrateAll().then(data => {
       if (data.habits) setHabits(data.habits as never)
-      if (data.tasks) setTasks(data.tasks as never)
+      if (data.tasks) {
+        setTasks(data.tasks as never)
+        const loaded = data.tasks as { lastResetDate?: string }
+        if (!loaded.lastResetDate || loaded.lastResetDate < today()) {
+          taskReset()
+        }
+      }
       if (data.workouts) setWorkouts(data.workouts as never)
       if (data.diet) setDiet(data.diet as never)
       if (data.water) setWater(data.water as never)
-      if (data.reminders) setReminders(data.reminders as never)
       if (data.subscriptions) setSubscriptions(data.subscriptions as never)
       if (data.books) setBooks(data.books as never)
     })
   }, [])
 
-  // Mark missed reminders on open
-  useEffect(() => {
-    const now = new Date().toISOString()
-    reminders
-      .filter(r => r.status === 'active' && r.datetime < now)
-      .forEach(r => markMissed(r.id))
-  }, [reminders])
-
   useMidnightReset(() => {
     taskReset()
     waterReset()
   })
-  useReminderPolling()
 
   return (
     <div className="flex min-h-screen bg-background">
